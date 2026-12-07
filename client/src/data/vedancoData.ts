@@ -61,27 +61,27 @@ export const HERO_META_ITEMS = [
 export const FOUR_STEP_FRAMEWORK = [
   {
     step: 'Step 01',
-    title: 'Build Real AI Web, App & SaaS Products',
+    title: 'Selecting & Building High-Demand AI Services Clients Pay For',
     description:
-      'Go straight from fundamentals to shipping functional AI-powered websites, applications, and multi-feature SaaS workflows.',
+      'Start with high-demand technical deliverables businesses need right now — AI Web Development, AI App Development & AI SaaS Development.',
   },
   {
     step: 'Step 02',
-    title: 'Engineer AI Call Agents & Business Automation',
+    title: 'Building AI Call Agents & Business Automation Systems',
     description:
-      'Create automated voice call agents and connected AI workflows that streamline customer support, lead handling, and repetitive tasks.',
+      'Deliver practical AI Call Agents and connected AI Automation workflows that help companies handle leads, customer support, and daily operations.',
   },
   {
     step: 'Step 03',
-    title: 'Master AI Marketing & Personal Branding',
+    title: 'Positioning Yourself With AI Marketing & Personal Branding',
     description:
-      'Combine AI-assisted content systems with strategic positioning so businesses and clients recognize your capabilities.',
+      'Stand out as a skilled AI builder instead of just another tutorial watcher — showcase your 10+ Practical Projects to attract serious clients.',
   },
   {
     step: 'Step 04',
-    title: 'Launch Freelancing, AI Agency & Client Acquisition',
+    title: 'Monetizing Through Freelancing, AI Agency & Client Acquisition',
     description:
-      'Package your 10+ practical projects into high-value offers and practice structured sales and client acquisition backed by 1 Year Mentorship.',
+      'Package your AI services, pitch Indian and international businesses, and build independent freelance or agency income opportunities with 1 Year Mentorship.',
   },
 ];
 
@@ -109,12 +109,12 @@ export const INSTITUTIONAL_PILLARS = [
 ];
 
 export const LEARNING_OUTCOMES = [
-  'Design and deploy responsive AI-powered websites, interactive AI apps, and structured SaaS products',
-  'Build practical AI Call Agents for customer interactions, booking, and qualification workflows',
-  'Connect tools and models with AI Automation to eliminate repetitive manual operations',
-  'Execute AI Marketing campaigns and build a consistent, credible Personal Brand online',
-  'Structure freelance offers, scope client deliverables, and set up AI Agency Building systems',
-  'Apply repeatable Sales & Client Acquisition frameworks backed by 10+ portfolio-ready builds',
+  'High-demand AI skills and practical services businesses actively pay for (Web, Apps, SaaS, Call Agents & Automation)',
+  'How to build & ship 10+ Practical Projects step-by-step without getting stuck in months of passive theory',
+  'How to identify profitable business use-cases and package your AI builds into client-ready freelance services',
+  'Where to find businesses and clients ready to hire skilled AI freelancers and boutique AI agencies',
+  'How to position yourself with AI Marketing and Personal Branding so clients trust your expertise',
+  'Structured Sales & Client Acquisition systems to pitch, close, and retain clients with 1 Year Mentorship support',
 ];
 
 export const CAPABILITY_SHOWCASES: ShowcaseCard[] = [
@@ -287,33 +287,33 @@ export const ROADMAP_PHASES = [
 ];
 
 export const COMPARISON_TRADITIONAL = [
-  'Heavy focus on passive theory with minimal hands-on implementation',
-  'Disconnected tools learned in isolation without real product context',
-  'No practical guidance on AI Call Agents or workflow automation',
-  'Zero training on personal branding, freelancing, or client acquisition',
-  'Support ends immediately when lectures finish',
+  '6–12 months of passive theory before ever building a real client-ready deliverable',
+  'Highly saturated, price-competitive skills with long waits to land a first freelance client',
+  'Low-paying projects for high manual effort without AI automation leverage',
+  'No practical training on AI Call Agents, Personal Branding, or Sales & Client Acquisition',
+  'No continued guidance once classes finish — leaving you to figure out freelancing alone',
 ];
 
 export const COMPARISON_VEDANCO = [
-  '2 Months Live Online practical training centered on building real systems',
-  '10 Structured Curriculum Modules spanning Engineering, Automation & Growth',
-  '10+ Practical Projects covering Web, Apps, SaaS, Call Agents & Automations',
-  'Dedicated modules for Personal Branding, Freelancing, Agency & Sales',
-  '1 Year Mentorship included at an accessible official fee of ₹5,999',
+  '2 Months Live Online action-first training focused on building real AI systems clients value',
+  'High-demand AI capabilities (Web, App, SaaS, Call Agents & Automation) with strong market demand',
+  '10+ Practical Projects you can showcase immediately in freelance proposals & client pitches',
+  'Dedicated modules for AI Marketing, Personal Branding, Freelancing, AI Agency & Sales',
+  '1 Year Mentorship included at ₹5,999 to support your projects, freelancing & client outreach',
 ];
 
 export const TRANSFORMATION_BEFORE = [
-  'Overwhelmed by dozens of AI tools with no structured learning sequence',
-  'Uncertain how to turn AI knowledge into websites, apps, or automations',
-  'No portfolio of completed practical projects to demonstrate capability',
-  'Unsure how to position services, reach clients, or start freelancing',
+  'Confused about how to turn AI tools into real freelance or agency income opportunities',
+  'Consuming AI tutorials without knowing what services to sell or who will pay for them',
+  'Afraid to pitch clients due to lack of completed practical projects or technical clarity',
+  'Stuck without a structured roadmap for freelancing, personal branding, or client acquisition',
 ];
 
 export const TRANSFORMATION_AFTER = [
-  'Clear command over a 10-module roadmap from product engineering to sales',
-  'Hands-on ability to build AI web/app/SaaS products, call agents & automations',
-  '10+ Practical Projects demonstrating real-world execution skills',
-  'Structured freelancing, agency & client acquisition skills backed by 1 Year Mentorship',
+  'Clear understanding of monetizable AI skills — Web, App, SaaS, Call Agents & Automation',
+  '10+ Practical Projects in your portfolio proving real-world execution to Indian & global clients',
+  'Confidence to package services, launch freelancing or an AI agency, and run client outreach',
+  'Action-based 10-Module framework backed by 1 Year Mentorship from VEDANCO SCHOOL OF STUDIES',
 ];
 
 export const VEDANCO_VALUES = [
@@ -385,25 +385,31 @@ export const FAQS: FaqItem[] = [
   },
   {
     id: 'faq-3',
-    question: '3. Is this program theory-based or practical?',
+    question: '3. Will this help me work with both Indian and international freelance clients?',
     answer:
-      'It is designed around hands-on, mentor-guided practical training. Rather than passive theory, learners build functional web applications, SaaS workflows, AI call agents, automated systems, and client-ready service frameworks.',
+      'Yes. Alongside building AI websites, apps, SaaS products, call agents, and automations, Modules 06 to 10 train you in AI Marketing, Personal Branding, Freelancing, AI Agency Building, and Sales & Client Acquisition so you can pitch both Indian and international clients — supported by 1 Year Mentorship.',
   },
   {
     id: 'faq-4',
-    question: '4. How does the 1 Year Mentorship work?',
+    question: '4. Is this program theory-based or practical implementation?',
+    answer:
+      'It is designed around hands-on, mentor-guided practical training. Rather than passive theory, learners build 10+ Practical Projects including web applications, SaaS workflows, AI call agents, automated systems, and client-ready service frameworks.',
+  },
+  {
+    id: 'faq-5',
+    question: '5. How does the 1 Year Mentorship work?',
     answer:
       'After the 2 Months of Live Online training, you continue receiving 1 Year Mentorship support to help refine your skills, strengthen your practical projects, and navigate freelancing and client outreach with confidence.',
   },
   {
-    id: 'faq-5',
-    question: '5. How does the admission process work? Does submitting an enquiry confirm admission?',
+    id: 'faq-6',
+    question: '6. How does the admission process work? Does submitting an enquiry confirm admission?',
     answer:
       'Admission to AI Practical Training is processed through our official admission enquiry review. Submitting the enquiry form generates a unique Application ID and registers your interest — it does not automatically confirm admission, complete fee payment, or constitute a guarantee of admission, placement, or earnings. Our team reviews your enquiry and reaches out with batch timings and official enrollment steps.',
   },
   {
-    id: 'faq-6',
-    question: '6. Are other courses open for admission at VEDANCO SCHOOL OF STUDIES?',
+    id: 'faq-7',
+    question: '7. Are other courses open for admission at VEDANCO SCHOOL OF STUDIES?',
     answer:
       'At this stage, AI Practical Training is the only active course offered at VEDANCO SCHOOL OF STUDIES. Disciplines such as Technology, Business, Finance, Healthcare, Nursing, Management, and Design represent our long-term multidisciplinary vision and are not currently open for admissions.',
   },

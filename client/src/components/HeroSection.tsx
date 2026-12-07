@@ -46,19 +46,20 @@ export function HeroSection() {
 
           {/* Centered Power Headline */}
           <h1 className="mx-auto mt-6 max-w-4xl text-3xl font-extrabold leading-[1.18] tracking-tight text-[#FEFAEE] sm:text-5xl lg:text-[3.4rem]">
-            How To Master{' '}
-            <span className="abc-grad-text">Practical AI Skills</span> And Build{' '}
-            <span className="abc-grad-text">Real AI Products, Call Agents &amp; Agencies</span>{' '}
-            In <span className="font-serif italic font-bold text-[#FEFAEE]">2 Months.</span>
+            How To Learn &amp;{' '}
+            <span className="abc-grad-text">Monetize Practical AI Skills</span> — Build{' '}
+            <span className="abc-grad-text">AI Products, Freelancing &amp; Agencies</span>{' '}
+            For <span className="font-serif italic font-bold text-[#FEFAEE]">Paying Clients.</span>
           </h1>
 
           {/* Subheadline */}
           <p className="mx-auto mt-4 max-w-3xl text-sm font-medium leading-relaxed text-[#FEFAEE]/85 sm:text-lg">
             {VEDANCO_BRAND.tagline} A Step-by-Step{' '}
-            <strong className="text-[#FEFAEE]">Live Online Program</strong> covering{' '}
-            <strong className="text-[#c7e8c2]">10 Structured Curriculum Modules</strong>,{' '}
+            <strong className="text-[#FEFAEE]">2-Month Live Online Program</strong> covering{' '}
+            <strong className="text-[#c7e8c2]">10 Structured Modules</strong>,{' '}
             <strong className="text-[#c7e8c2]">10+ Practical Projects</strong> &amp;{' '}
-            <strong className="text-[#FEFAEE]">1 Year Mentorship</strong>.
+            <strong className="text-[#FEFAEE]">1 Year Mentorship</strong> to build AI Web, SaaS,
+            Call Agents, Freelancing &amp; Client Acquisition skills.
           </p>
         </Reveal>
 

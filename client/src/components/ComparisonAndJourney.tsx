@@ -11,39 +11,39 @@ import { Reveal } from './Reveal';
 
 const THREE_PRINCIPLES = [
   {
-    badge: '#Principle 1',
-    text: "You don't need years of scattered theory — only a structured 10-module practical framework.",
+    badge: '#Secret 1',
+    text: "You don't need years of scattered theory — only a clear 10-module framework to build and monetize practical AI skills.",
   },
   {
-    badge: '#Principle 2',
-    text: '10+ Practical Projects ensure you build real AI websites, apps, SaaS, call agents & automations.',
+    badge: '#Secret 2',
+    text: 'Businesses actively pay for AI Websites, Apps, SaaS, Call Agents & Automation when backed by real 10+ Practical Projects.',
   },
   {
-    badge: '#Principle 3',
-    text: '1 Year Mentorship supports you beyond the 2-month live classes as you freelance and acquire clients.',
+    badge: '#Secret 3',
+    text: 'Pairing AI engineering with Personal Branding, Freelancing & Client Acquisition unlocks independent income opportunities with 1 Year Mentorship.',
   },
 ];
 
 const WHO_SHOULD_JOIN = [
   {
-    strong: 'Students & Freshers',
-    text: 'who want practical AI engineering, automation, and career-ready project experience beyond textbook theory.',
+    strong: 'a Freelancer',
+    text: 'stuck with low-paying projects who wants to upgrade to high-value AI Web, SaaS, Call Agent & Automation services.',
   },
   {
-    strong: 'Freelancers',
-    text: 'who want to expand into AI Web, App, SaaS, Call Agents, and high-value client services.',
+    strong: 'Working a Job',
+    text: 'and want to build practical AI freelancing or agency skills alongside your routine through Live Online sessions.',
   },
   {
-    strong: 'Working Professionals',
-    text: 'looking to master practical AI automation and modern product workflows through Live Online sessions.',
+    strong: 'a Student or Graduate',
+    text: 'looking to build 10+ Practical Projects and real career, freelancing & client acquisition readiness beyond theory.',
   },
   {
-    strong: 'Aspiring Founders & Agency Builders',
-    text: 'seeking a clear, structured pathway into AI Agency Building, AI Marketing, Personal Branding & Sales.',
+    strong: 'an Aspiring Founder',
+    text: 'wanting a structured, low-cost (₹5,999) entry into AI Agency Building, AI Marketing, Personal Branding & Sales.',
   },
   {
-    strong: 'Beginners Feeling Overwhelmed',
-    text: 'by fast-moving AI tools who want a mentor-guided 10-module roadmap from scratch.',
+    strong: 'New to AI',
+    text: 'and feeling overwhelmed by tools, looking for a clear 2-month + 1-Year Mentorship roadmap to build & monetize AI skills.',
   },
 ];
 
@@ -62,8 +62,8 @@ export function ComparisonAndJourney() {
                 Why Choose {VEDANCO_BRAND.shortName}
               </span>
               <h2 className="mt-4 text-3xl font-extrabold text-[#FEFAEE] sm:text-4xl">
-                Why Spend Months On Passive Theory When You Can{' '}
-                <span className="abc-grad-text">Build Practical AI Systems In 2 Months?</span>
+                You Don&apos;t Need Months Of Passive Theory —{' '}
+                <span className="abc-grad-text">Build Market-Ready AI Services In 2 Months</span>
               </h2>
             </div>
           </Reveal>
@@ -139,7 +139,7 @@ export function ComparisonAndJourney() {
               <h2 className="mt-4 font-serif text-3xl font-bold text-[#1a3719] sm:text-4xl">
                 From Confused About AI to{' '}
                 <span className="text-[#264A24] underline decoration-[#72b66b] decoration-4 underline-offset-4">
-                  Confidently Building AI Systems
+                  Confidently Building Freelance &amp; Agency Skills
                 </span>
               </h2>
             </div>
@@ -195,8 +195,8 @@ export function ComparisonAndJourney() {
           <Reveal>
             <div className="text-center max-w-3xl mx-auto">
               <h2 className="text-3xl font-extrabold text-[#FEFAEE] sm:text-4xl">
-                3 Core Pillars Behind{' '}
-                <span className="abc-grad-text">VEDANCO&apos;s Practical Training</span>
+                3 Secrets Behind{' '}
+                <span className="abc-grad-text">Monetizing Practical AI Skills</span>
               </h2>
             </div>
           </Reveal>

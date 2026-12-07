@@ -21,15 +21,14 @@ export function FrameworkAndOutcomes() {
                 {VEDANCO_BRAND.name} · Practical Framework
               </span>
               <h2 className="mt-5 text-2xl font-bold leading-snug text-[#FEFAEE] sm:text-4xl">
-                You Already Know People Are Building High-Value Careers &amp; Systems Using AI
+                You Already Know People Are Building Profitable Freelance Careers &amp; AI Services
               </h2>
               <p className="mt-2 font-serif text-3xl font-bold italic text-[#9ed498] sm:text-4xl">
                 &ldquo;Why Can&apos;t You?&rdquo;
               </p>
               <p className="mx-auto mt-4 max-w-2xl text-sm leading-relaxed text-[#FEFAEE]/80 sm:text-base">
-                We don&apos;t just focus on education; we focus on building skills, careers and
-                brighter futures. Follow a structured 4-step practical framework inside AI Practical
-                Training:
+                {VEDANCO_BRAND.tagline} Learn how to build, position, and monetize practical AI
+                services through our structured 4-step framework inside AI Practical Training:
               </p>
             </div>
           </Reveal>
@@ -80,8 +79,8 @@ export function FrameworkAndOutcomes() {
                 <span className="abc-grad-text">AI Practical Training</span>
               </h2>
               <p className="mt-3 text-sm text-[#FEFAEE]/80 sm:text-base">
-                Practical capabilities across all 10 structured modules — built step-by-step in 2
-                Months Live Online.
+                Practical skills designed to help you build real AI deliverables, start freelancing,
+                and acquire clients across 2 Months Live Online + 1 Year Mentorship.
               </p>
             </div>
           </Reveal>
