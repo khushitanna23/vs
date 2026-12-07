@@ -9,7 +9,7 @@ import { FooterAndStickyBar } from './components/FooterAndStickyBar';
 
 export function App() {
   return (
-    <div className="min-h-screen bg-[#070b0a] text-[#faf6ee]">
+    <div className="min-h-screen bg-[#071209] text-[#FEFAEE]">
       <Navbar />
       <main>
         <HeroSection />

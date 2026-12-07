@@ -28,24 +28,24 @@ export function Navbar() {
 
   return (
     <header className="sticky top-0 z-50 w-full">
-      {/* Official VEDANCO Top Announcement Strip */}
-      <div className="bg-forest-900 border-b border-emerald-400/15 text-cream-100 text-xs">
+      {/* Official VEDANCO Top Announcement Strip in exact Logo Forest Green #264A24 & Logo Cream #FEFAEE */}
+      <div className="bg-[#264A24] border-b border-[#FEFAEE]/15 text-[#FEFAEE] text-xs">
         <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-2 sm:px-6 lg:px-8">
           <p className="font-medium tracking-wide flex items-center gap-2">
-            <span className="inline-block h-1.5 w-1.5 rounded-full bg-emerald-400 animate-pulse" />
+            <span className="inline-block h-1.5 w-1.5 rounded-full bg-[#FEFAEE] animate-pulse" />
             <span>{VEDANCO_BRAND.tagline}</span>
           </p>
-          <div className="hidden sm:flex items-center gap-3 text-cream-200/90">
+          <div className="hidden sm:flex items-center gap-3 text-[#FEFAEE]/90">
             <span className="inline-flex items-center gap-1.5">
-              <Sparkles className="h-3.5 w-3.5 text-emerald-300" />
+              <Sparkles className="h-3.5 w-3.5 text-[#c7e8c2]" />
               Admissions Open: {VEDANCO_BRAND.course.title} ({VEDANCO_BRAND.course.fee})
             </span>
-            <span aria-hidden="true" className="text-emerald-400/50">
+            <span aria-hidden="true" className="text-[#FEFAEE]/45">
               •
             </span>
             <a
               href="#admissions"
-              className="font-semibold text-emerald-300 underline-offset-4 hover:text-white hover:underline"
+              className="font-bold text-[#FEFAEE] underline underline-offset-4 hover:text-[#c7e8c2]"
             >
               Register Now
             </a>
@@ -57,11 +57,11 @@ export function Navbar() {
       <div
         className={`transition-all duration-300 border-b ${
           scrolled
-            ? 'border-emerald-400/20 bg-[#070b0a]/90 backdrop-blur-xl shadow-lg shadow-black/40'
-            : 'border-white/10 bg-[#070b0a]/75 backdrop-blur-md'
+            ? 'border-[#FEFAEE]/20 bg-[#071209]/92 backdrop-blur-xl shadow-lg shadow-black/40'
+            : 'border-[#FEFAEE]/12 bg-[#0b1c0c]/85 backdrop-blur-md'
         }`}
       >
-        <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-3.5 sm:px-6 lg:px-8">
+        <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-3 sm:px-6 lg:px-8">
           <VedancoLogo />
 
           {/* Desktop Navigation */}
@@ -70,7 +70,7 @@ export function Navbar() {
               <a
                 key={item.href}
                 href={item.href}
-                className="rounded-full px-3.5 py-2 text-sm font-medium text-cream-200/85 transition hover:bg-forest-900/70 hover:text-emerald-300"
+                className="rounded-full px-3.5 py-2 text-sm font-medium text-[#FEFAEE]/85 transition hover:bg-[#264A24]/75 hover:text-[#FEFAEE]"
               >
                 {item.label}
               </a>
@@ -81,7 +81,7 @@ export function Navbar() {
           <div className="hidden lg:flex items-center gap-3">
             <a
               href="#admissions"
-              className="abc-cta-btn inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-sm font-bold text-white shadow-md"
+              className="abc-cta-btn inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-sm font-bold text-[#FEFAEE] shadow-md"
             >
               Register Now
               <ArrowRight className="h-4 w-4" />
@@ -94,7 +94,7 @@ export function Navbar() {
             onClick={() => setMobileOpen((prev) => !prev)}
             aria-expanded={mobileOpen}
             aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
-            className="inline-flex items-center justify-center rounded-lg border border-emerald-400/25 bg-forest-950/90 p-2 text-cream-100 transition hover:bg-forest-900 focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400 lg:hidden"
+            className="inline-flex items-center justify-center rounded-lg border border-[#FEFAEE]/25 bg-[#112612] p-2 text-[#FEFAEE] transition hover:bg-[#264A24] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#9ed498] lg:hidden"
           >
             {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
           </button>
@@ -102,14 +102,14 @@ export function Navbar() {
 
         {/* Mobile Drawer */}
         {mobileOpen && (
-          <div className="border-t border-emerald-400/15 bg-[#09120e] px-4 pb-6 pt-4 lg:hidden">
+          <div className="border-t border-[#FEFAEE]/15 bg-[#0a190c] px-4 pb-6 pt-4 lg:hidden">
             <nav aria-label="Mobile Navigation" className="flex flex-col gap-1.5">
               {NAV_LINKS.map((item) => (
                 <a
                   key={item.href}
                   href={item.href}
                   onClick={handleLinkClick}
-                  className="rounded-xl px-4 py-3 text-sm font-medium text-cream-100 transition hover:bg-forest-900 hover:text-emerald-300"
+                  className="rounded-xl px-4 py-3 text-sm font-medium text-[#FEFAEE] transition hover:bg-[#264A24] hover:text-white"
                 >
                   {item.label}
                 </a>
@@ -117,7 +117,7 @@ export function Navbar() {
               <a
                 href="#admissions"
                 onClick={handleLinkClick}
-                className="abc-cta-btn mt-3 inline-flex items-center justify-center gap-2 rounded-xl px-5 py-3 text-sm font-bold text-white"
+                className="abc-cta-btn mt-3 inline-flex items-center justify-center gap-2 rounded-xl px-5 py-3 text-sm font-bold text-[#FEFAEE]"
               >
                 Register Now
                 <ArrowRight className="h-4 w-4" />
