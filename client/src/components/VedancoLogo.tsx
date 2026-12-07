@@ -8,32 +8,22 @@ export function VedancoLogo({ showTagline = false, size = 'md' }: VedancoLogoPro
     <a
       href="#top"
       aria-label="VEDANCO SCHOOL OF STUDIES — Home"
-      className="group inline-flex items-center gap-3 rounded-md focus:outline-none focus-visible:ring-2 focus-visible:ring-[#9ed498]"
+      className="group inline-flex flex-col items-start rounded-md focus:outline-none focus-visible:ring-2 focus-visible:ring-[#9ed498]"
     >
-      <img
-        src="/vedanco-logo.png"
-        alt="VEDANCO SCHOOL OF STUDIES Logo"
-        className={`rounded-full object-cover border border-[#FEFAEE]/30 bg-[#FEFAEE] shadow-md transition-transform duration-300 group-hover:scale-105 ${
-          size === 'sm' ? 'h-9 w-9' : 'h-10 w-10 sm:h-11 sm:w-11'
-        }`}
-      />
-      <div className="flex flex-col border-l-2 border-[#FEFAEE]/35 pl-3 py-0.5 transition-colors group-hover:border-[#9ed498]">
-        <span
-          className={`font-serif font-bold tracking-[0.04em] leading-none text-[#FEFAEE] ${
-            size === 'sm' ? 'text-lg' : 'text-lg sm:text-xl'
+      <div className="inline-flex items-center rounded-xl border border-[#FEFAEE]/25 bg-[#FFFBF2] px-2.5 py-1.5 shadow-md transition-transform duration-300 group-hover:scale-[1.02]">
+        <img
+          src="/vedanco-logo.png"
+          alt="VEDANCO SCHOOL OF STUDIES"
+          className={`w-auto object-contain ${
+            size === 'sm' ? 'h-8 sm:h-9' : 'h-9 sm:h-10'
           }`}
-        >
-          VEDANCO
-        </span>
-        <span className="mt-1 text-[10px] sm:text-[11px] font-semibold uppercase tracking-[0.22em] leading-none text-[#9ed498]">
-          School of Studies
-        </span>
-        {showTagline && (
-          <span className="mt-1.5 text-[11px] italic text-[#FEFAEE]/75">
-            Every Dream Deserves a Chance.
-          </span>
-        )}
+        />
       </div>
+      {showTagline && (
+        <span className="mt-2 text-xs italic text-[#FEFAEE]/80">
+          Every Dream Deserves a Chance.
+        </span>
+      )}
     </a>
   );
 }
