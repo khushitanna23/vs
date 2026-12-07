@@ -1,0 +1,417 @@
+export interface ModuleItem {
+  number: string;
+  title: string;
+  track: 'Engineering & Product' | 'Automation & Agents' | 'Growth & Venture';
+  summary: string;
+  deliverables: string[];
+}
+
+export interface ShowcaseCard {
+  id: string;
+  badge: string;
+  title: string;
+  subtitle: string;
+  modulesCovered: string[];
+  description: string;
+  outcomes: string[];
+  visualType: 'web-app-saas' | 'call-automation' | 'marketing-brand' | 'agency-sales';
+}
+
+export interface FaqItem {
+  id: string;
+  question: string;
+  answer: string;
+}
+
+export const VEDANCO_BRAND = {
+  name: 'VEDANCO SCHOOL OF STUDIES',
+  shortName: 'VEDANCO',
+  subName: 'School of Studies',
+  tagline: 'Every Dream Deserves a Chance.',
+  operatorNote: 'All programs, operations, and services are managed and operated by Vedanco.',
+  website: 'https://vedancoschool.com',
+  admissionsEmail: 'admissions@vedancoschool.com',
+  infoEmail: 'info@vedancoschool.com',
+  whatsappNumber: '919510774987',
+  whatsappDisplay: '+91 95107 74987',
+  location: 'Gandhinagar · Live Online Programs',
+  course: {
+    title: 'AI Practical Training',
+    statusLabel: 'Single Active Program',
+    fee: '₹5,999',
+    duration: '2 Months',
+    mode: 'Live Online',
+    modulesCount: '10 Structured Curriculum Modules',
+    projectsCount: '10+ Practical Projects',
+    mentorship: '1 Year Mentorship',
+    summary:
+      'Hands-on, mentor-guided practical training covering modern AI engineering, automation, product building, and independent career skills.',
+    disclaimer:
+      'Admission to AI Practical Training is processed through our official admission enquiry review. Submitting an enquiry registers your interest and does not constitute a guarantee of admission, placement, or earnings.',
+  },
+} as const;
+
+export const HERO_META_ITEMS = [
+  { label: 'Duration', value: '2 Months' },
+  { label: 'Course Fee', value: '₹5,999' },
+  { label: 'Training Mode', value: 'Live Online' },
+  { label: 'Continued Support', value: '1 Year Mentorship' },
+];
+
+export const FOUR_STEP_FRAMEWORK = [
+  {
+    step: 'Step 01',
+    title: 'Build Real AI Web, App & SaaS Products',
+    description:
+      'Go straight from fundamentals to shipping functional AI-powered websites, applications, and multi-feature SaaS workflows.',
+  },
+  {
+    step: 'Step 02',
+    title: 'Engineer AI Call Agents & Business Automation',
+    description:
+      'Create automated voice call agents and connected AI workflows that streamline customer support, lead handling, and repetitive tasks.',
+  },
+  {
+    step: 'Step 03',
+    title: 'Master AI Marketing & Personal Branding',
+    description:
+      'Combine AI-assisted content systems with strategic positioning so businesses and clients recognize your capabilities.',
+  },
+  {
+    step: 'Step 04',
+    title: 'Launch Freelancing, AI Agency & Client Acquisition',
+    description:
+      'Package your 10+ practical projects into high-value offers and practice structured sales and client acquisition backed by 1 Year Mentorship.',
+  },
+];
+
+export const INSTITUTIONAL_PILLARS = [
+  {
+    title: 'Practical Training',
+    description:
+      'Structured, hands-on instruction focused on building real capabilities rather than passive theory.',
+  },
+  {
+    title: 'Real-World Projects',
+    description:
+      'Learners work through 10+ applied builds and deliverables that mirror modern industry workflows.',
+  },
+  {
+    title: '1 Year Mentorship',
+    description:
+      'Continued mentor-guided support to help individuals build clarity, confidence, and independent problem-solving habits.',
+  },
+  {
+    title: 'Career & Venture Support',
+    description:
+      'Guidance oriented toward career readiness, freelancing, AI agency building, and professional positioning.',
+  },
+];
+
+export const LEARNING_OUTCOMES = [
+  'Design and deploy responsive AI-powered websites, interactive AI apps, and structured SaaS products',
+  'Build practical AI Call Agents for customer interactions, booking, and qualification workflows',
+  'Connect tools and models with AI Automation to eliminate repetitive manual operations',
+  'Execute AI Marketing campaigns and build a consistent, credible Personal Brand online',
+  'Structure freelance offers, scope client deliverables, and set up AI Agency Building systems',
+  'Apply repeatable Sales & Client Acquisition frameworks backed by 10+ portfolio-ready builds',
+];
+
+export const CAPABILITY_SHOWCASES: ShowcaseCard[] = [
+  {
+    id: 'engineering',
+    badge: 'Modules 01 – 03 · Engineering & Product',
+    title: 'AI Web, App & SaaS Development',
+    subtitle: 'Ship full-featured digital products powered by modern AI workflows.',
+    modulesCovered: ['AI Web Development', 'AI App Development', 'AI SaaS Development'],
+    description:
+      'Learn how modern AI-native interfaces, prompt pipelines, API integrations, and multi-user SaaS workflows come together in real-world builds.',
+    outcomes: [
+      'AI-powered landing pages & responsive web interfaces',
+      'Interactive AI tools & custom web applications',
+      'End-to-end AI SaaS workflow architecture',
+    ],
+    visualType: 'web-app-saas',
+  },
+  {
+    id: 'automation',
+    badge: 'Modules 04 – 05 · Automation & Agents',
+    title: 'AI Call Agents & AI Automation',
+    subtitle: 'Build intelligent voice systems and automated multi-step operations.',
+    modulesCovered: ['AI Call Agents', 'AI Automation'],
+    description:
+      'Move beyond basic prompting to construct automated AI voice call agents and connected business pipelines that operate reliably across tools.',
+    outcomes: [
+      'Conversational AI Call Agent scripting & flow design',
+      'Automated lead routing, CRM updates & notifications',
+      'Workflow orchestration for everyday business tasks',
+    ],
+    visualType: 'call-automation',
+  },
+  {
+    id: 'marketing',
+    badge: 'Modules 06 – 07 · Growth & Positioning',
+    title: 'AI Marketing & Personal Branding',
+    subtitle: 'Turn technical capability into visible authority and market demand.',
+    modulesCovered: ['AI Marketing', 'Personal Branding'],
+    description:
+      'Use AI systematically for campaign ideation, content creation, audience messaging, and building a distinctive personal brand around your work.',
+    outcomes: [
+      'AI-assisted campaign planning & creative production',
+      'Authority-building personal brand positioning',
+      'Portfolio storytelling centered on real projects',
+    ],
+    visualType: 'marketing-brand',
+  },
+  {
+    id: 'venture',
+    badge: 'Modules 08 – 10 · Venture & Revenue Skills',
+    title: 'Freelancing, AI Agency & Client Acquisition',
+    subtitle: 'Package your practical skills into structured client services.',
+    modulesCovered: ['Freelancing', 'AI Agency Building', 'Sales & Client Acquisition'],
+    description:
+      'Learn how to scope AI deliverables, structure freelance engagements or an AI agency, conduct discovery conversations, and win clients ethically.',
+    outcomes: [
+      'Service packaging & clear deliverable scoping',
+      'AI agency workflow & client onboarding foundations',
+      'Structured outreach, pitching & sales conversations',
+    ],
+    visualType: 'agency-sales',
+  },
+];
+
+export const CURRICULUM_MODULES: ModuleItem[] = [
+  {
+    number: '01',
+    title: 'AI Web Development',
+    track: 'Engineering & Product',
+    summary: 'Build modern, responsive websites accelerated by AI design and code workflows.',
+    deliverables: ['Responsive landing page project', 'Interactive UI components & deployment'],
+  },
+  {
+    number: '02',
+    title: 'AI App Development',
+    track: 'Engineering & Product',
+    summary: 'Develop functional AI-powered web applications integrating APIs and user workflows.',
+    deliverables: ['Interactive AI utility app', 'Prompt & response handling architecture'],
+  },
+  {
+    number: '03',
+    title: 'AI SaaS Development',
+    track: 'Engineering & Product',
+    summary: 'Architect scalable Software-as-a-Service products with structured AI capabilities.',
+    deliverables: ['SaaS product prototype', 'Multi-step user & data workflow'],
+  },
+  {
+    number: '04',
+    title: 'AI Call Agents',
+    track: 'Automation & Agents',
+    summary: 'Design and configure conversational AI voice agents for real business communication.',
+    deliverables: ['Inbound/outbound call flow design', 'Prompted voice agent workflow'],
+  },
+  {
+    number: '05',
+    title: 'AI Automation',
+    track: 'Automation & Agents',
+    summary: 'Connect apps, triggers, and AI processing into reliable end-to-end automations.',
+    deliverables: ['Automated business pipeline', 'Trigger-action workflow integration'],
+  },
+  {
+    number: '06',
+    title: 'AI Marketing',
+    track: 'Growth & Venture',
+    summary: 'Apply AI workflows to research audiences, draft campaigns, and produce marketing assets.',
+    deliverables: ['AI campaign blueprint', 'Conversion-focused copy & creative assets'],
+  },
+  {
+    number: '07',
+    title: 'Personal Branding',
+    track: 'Growth & Venture',
+    summary: 'Establish an authentic digital presence showcasing your projects and expertise.',
+    deliverables: ['Personal positioning framework', 'Portfolio & content system'],
+  },
+  {
+    number: '08',
+    title: 'Freelancing',
+    track: 'Growth & Venture',
+    summary: 'Transition from learner to independent practitioner with structured freelance workflows.',
+    deliverables: ['Service offer sheet', 'Client proposal & delivery checklist'],
+  },
+  {
+    number: '09',
+    title: 'AI Agency Building',
+    track: 'Growth & Venture',
+    summary: 'Understand how to organize services, systems, and fulfillment as a boutique AI agency.',
+    deliverables: ['Agency service stack', 'Standardized client onboarding process'],
+  },
+  {
+    number: '10',
+    title: 'Sales & Client Acquisition',
+    track: 'Growth & Venture',
+    summary: 'Master ethical outreach, discovery calls, value articulation, and client closing.',
+    deliverables: ['Outreach playbook & scripts', 'Discovery call & proposal structure'],
+  },
+];
+
+export const ROADMAP_PHASES = [
+  {
+    phase: 'Month 1 · Weeks 1–4',
+    title: 'Engineering, Product & Automation Foundation',
+    focus: 'Modules 01 – 05',
+    points: [
+      'Master AI Web, AI App & AI SaaS Development through guided live builds',
+      'Build functional AI Call Agents and automated business workflows',
+      'Complete first wave of hands-on practical projects for your portfolio',
+    ],
+  },
+  {
+    phase: 'Month 2 · Weeks 5–8',
+    title: 'Growth, Freelancing, Agency & Client Acquisition',
+    focus: 'Modules 06 – 10',
+    points: [
+      'Implement AI Marketing systems and build your Personal Brand identity',
+      'Structure freelance offers, AI Agency Building systems & outreach workflows',
+      'Practice Sales & Client Acquisition and finalize 10+ Practical Projects',
+    ],
+  },
+  {
+    phase: 'Months 3–14 · Post-Training',
+    title: '1 Year Continued Mentorship',
+    focus: 'Ongoing Guidance',
+    points: [
+      'Refine live projects, technical troubleshooting, and solution architecture',
+      'Guidance on freelancing proposals, client conversations & portfolio positioning',
+      'Continuous adaptation to evolving AI tools and practical workflows',
+    ],
+  },
+];
+
+export const COMPARISON_TRADITIONAL = [
+  'Heavy focus on passive theory with minimal hands-on implementation',
+  'Disconnected tools learned in isolation without real product context',
+  'No practical guidance on AI Call Agents or workflow automation',
+  'Zero training on personal branding, freelancing, or client acquisition',
+  'Support ends immediately when lectures finish',
+];
+
+export const COMPARISON_VEDANCO = [
+  '2 Months Live Online practical training centered on building real systems',
+  '10 Structured Curriculum Modules spanning Engineering, Automation & Growth',
+  '10+ Practical Projects covering Web, Apps, SaaS, Call Agents & Automations',
+  'Dedicated modules for Personal Branding, Freelancing, Agency & Sales',
+  '1 Year Mentorship included at an accessible official fee of ₹5,999',
+];
+
+export const TRANSFORMATION_BEFORE = [
+  'Overwhelmed by dozens of AI tools with no structured learning sequence',
+  'Uncertain how to turn AI knowledge into websites, apps, or automations',
+  'No portfolio of completed practical projects to demonstrate capability',
+  'Unsure how to position services, reach clients, or start freelancing',
+];
+
+export const TRANSFORMATION_AFTER = [
+  'Clear command over a 10-module roadmap from product engineering to sales',
+  'Hands-on ability to build AI web/app/SaaS products, call agents & automations',
+  '10+ Practical Projects demonstrating real-world execution skills',
+  'Structured freelancing, agency & client acquisition skills backed by 1 Year Mentorship',
+];
+
+export const VEDANCO_VALUES = [
+  {
+    num: '01',
+    title: 'Excellence in Education',
+    desc: 'Providing quality, meaningful and industry-relevant learning.',
+  },
+  {
+    num: '02',
+    title: 'Equal Opportunities',
+    desc: 'Giving every individual a fair chance to learn and grow.',
+  },
+  {
+    num: '03',
+    title: 'Practical Learning',
+    desc: 'Turning knowledge into real-world skills and experience.',
+  },
+  {
+    num: '04',
+    title: 'Integrity & Trust',
+    desc: 'Building relationships through honesty, transparency and responsibility.',
+  },
+  {
+    num: '05',
+    title: 'Innovation',
+    desc: 'Encouraging creativity, new ideas and continuous improvement.',
+  },
+  {
+    num: '06',
+    title: 'Student Success',
+    desc: "Putting learners' growth, careers and aspirations at the heart of our work.",
+  },
+  {
+    num: '07',
+    title: 'Lifelong Learning',
+    desc: 'Inspiring people to keep learning, adapting and progressing.',
+  },
+  {
+    num: '08',
+    title: 'Empowerment',
+    desc: 'Helping individuals become confident, independent professionals and entrepreneurs.',
+  },
+];
+
+export const LONG_TERM_DISCIPLINES = [
+  'Technology',
+  'Business',
+  'Finance',
+  'Healthcare',
+  'Nursing',
+  'Management',
+  'Design',
+  'Various Professional Fields',
+];
+
+export const FAQS: FaqItem[] = [
+  {
+    id: 'faq-1',
+    question: '1. What are the fee, duration, and delivery mode for AI Practical Training?',
+    answer:
+      'AI Practical Training is offered at an official course fee of ₹5,999 for a 2-Month Live Online program. It includes 10 Structured Curriculum Modules, 10+ Practical Projects, and 1 Year Mentorship.',
+  },
+  {
+    id: 'faq-2',
+    question: '2. What will I learn and build during the 2-month program?',
+    answer:
+      'You will work across three core tracks: Engineering & Product (AI Web Development, AI App Development, AI SaaS Development), Automation & Agents (AI Call Agents, AI Automation), and Growth & Venture (AI Marketing, Personal Branding, Freelancing, AI Agency Building, Sales & Client Acquisition), completing 10+ Practical Projects.',
+  },
+  {
+    id: 'faq-3',
+    question: '3. Is this program theory-based or practical?',
+    answer:
+      'It is designed around hands-on, mentor-guided practical training. Rather than passive theory, learners build functional web applications, SaaS workflows, AI call agents, automated systems, and client-ready service frameworks.',
+  },
+  {
+    id: 'faq-4',
+    question: '4. How does the 1 Year Mentorship work?',
+    answer:
+      'After the 2 Months of Live Online training, you continue receiving 1 Year Mentorship support to help refine your skills, strengthen your practical projects, and navigate freelancing and client outreach with confidence.',
+  },
+  {
+    id: 'faq-5',
+    question: '5. How does the admission process work? Does submitting an enquiry confirm admission?',
+    answer:
+      'Admission to AI Practical Training is processed through our official admission enquiry review. Submitting the enquiry form generates a unique Application ID and registers your interest — it does not automatically confirm admission, complete fee payment, or constitute a guarantee of admission, placement, or earnings. Our team reviews your enquiry and reaches out with batch timings and official enrollment steps.',
+  },
+  {
+    id: 'faq-6',
+    question: '6. Are other courses open for admission at VEDANCO SCHOOL OF STUDIES?',
+    answer:
+      'At this stage, AI Practical Training is the only active course offered at VEDANCO SCHOOL OF STUDIES. Disciplines such as Technology, Business, Finance, Healthcare, Nursing, Management, and Design represent our long-term multidisciplinary vision and are not currently open for admissions.',
+  },
+];
+
+export function buildWhatsAppEnquiryUrl(customMessage?: string): string {
+  const defaultMsg =
+    'Hello VEDANCO SCHOOL OF STUDIES, I would like to register / enquire about the AI Practical Training program (₹5,999 · 2 Months · Live Online).';
+  const text = encodeURIComponent(customMessage || defaultMsg);
+  return `https://wa.me/${VEDANCO_BRAND.whatsappNumber}?text=${text}`;
+}
