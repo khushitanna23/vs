@@ -50,6 +50,8 @@ export function FaqAndAdmissions() {
   const [form, setForm] = useState<FormState>(INITIAL_FORM);
   const [errors, setErrors] = useState<FormErrors>({});
   const [submittedAppId, setSubmittedAppId] = useState<string | null>(null);
+  const [savedToDb, setSavedToDb] = useState<boolean>(false);
+  const [submitting, setSubmitting] = useState<boolean>(false);
   const [copiedId, setCopiedId] = useState(false);
 
   const toggleFaq = (id: string) => {
@@ -93,7 +95,7 @@ export function FaqAndAdmissions() {
       .filter(Boolean)
       .join('\n');
 
-  const handleSubmit = (e: FormEvent) => {
+  const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
     const validationErrors = validate();
     if (Object.keys(validationErrors).length > 0) {
@@ -101,10 +103,53 @@ export function FaqAndAdmissions() {
       return;
     }
     setErrors({});
-    const newAppId = generateApplicationId();
-    setSubmittedAppId(newAppId);
-    const waUrl = buildWhatsAppEnquiryUrl(buildRegistrationWhatsAppMessage(newAppId));
-    window.open(waUrl, '_blank', 'noopener,noreferrer');
+    setSubmitting(true);
+
+    // Open blank tab synchronously inside user gesture so browser does not block WhatsApp redirect
+    const waWindow = window.open('', '_blank');
+    if (waWindow) {
+      waWindow.opener = null;
+    }
+
+    let finalAppId = generateApplicationId();
+    let persisted = false;
+
+    try {
+      const response = await fetch('/api/enquiries', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          fullName: form.fullName.trim(),
+          email: form.email.trim(),
+          phone: form.phone.trim(),
+          city: form.city.trim(),
+          background: form.background,
+          notes: form.notes.trim(),
+          acknowledged: form.acknowledged,
+        }),
+      });
+      if (response.ok) {
+        const data = await response.json();
+        if (data?.applicationId) {
+          finalAppId = data.applicationId;
+        }
+        persisted = Boolean(data?.savedToDatabase);
+      }
+    } catch {
+      // Fallback gracefully if API is unreachable
+    } finally {
+      setSubmitting(false);
+    }
+
+    setSavedToDb(persisted);
+    setSubmittedAppId(finalAppId);
+
+    const waUrl = buildWhatsAppEnquiryUrl(buildRegistrationWhatsAppMessage(finalAppId));
+    if (waWindow) {
+      waWindow.location.href = waUrl;
+    } else {
+      window.open(waUrl, '_blank', 'noopener,noreferrer');
+    }
   };
 
   const handleCopyId = async () => {
@@ -314,7 +359,8 @@ export function FaqAndAdmissions() {
                       </h3>
                       <p className="mt-2 text-sm text-cream-200/80">
                         Your admission enquiry for {VEDANCO_BRAND.course.title} has been prepared
-                        with a unique Application ID.
+                        with a unique Application ID
+                        {savedToDb ? ' and saved to our admissions database.' : '.'}
                       </p>
                     </div>
 
@@ -550,10 +596,11 @@ export function FaqAndAdmissions() {
                     <div className="abc-cta-shell rounded-2xl p-1.5">
                       <button
                         type="submit"
-                        className="abc-cta-btn flex w-full items-center justify-center gap-2 rounded-xl px-6 py-4 text-sm font-extrabold uppercase tracking-wide text-white sm:text-base cursor-pointer"
+                        disabled={submitting}
+                        className="abc-cta-btn flex w-full items-center justify-center gap-2 rounded-xl px-6 py-4 text-sm font-extrabold uppercase tracking-wide text-white sm:text-base cursor-pointer disabled:opacity-70"
                       >
                         <Send className="h-4 w-4" />
-                        Register Now
+                        {submitting ? 'Registering...' : 'Register Now'}
                       </button>
                     </div>
 
