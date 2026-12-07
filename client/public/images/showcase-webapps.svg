@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" fill="none">
+  <defs>
+    <radialGradient id="bgWeb" cx="50%" cy="45%" r="60%">
+      <stop offset="0%" stop-color="#264A24"/>
+      <stop offset="60%" stop-color="#102411"/>
+      <stop offset="100%" stop-color="#071209"/>
+    </radialGradient>
+    <linearGradient id="screenGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#193C24"/>
+      <stop offset="100%" stop-color="#081409"/>
+    </linearGradient>
+    <linearGradient id="barCream" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFFBF2"/>
+      <stop offset="100%" stop-color="#72B66B"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="500" rx="24" fill="url(#bgWeb)"/>
+  <g stroke="#FFFBF2" stroke-opacity="0.05">
+    <path d="M0 125 H800 M0 250 H800 M0 375 H800"/>
+    <path d="M160 0 V500 M320 0 V500 M480 0 V500 M640 0 V500"/>
+  </g>
+  <!-- Main SaaS Desktop Frame -->
+  <rect x="90" y="64" width="520" height="330" rx="22" fill="url(#screenGrad)" stroke="#9ED498" stroke-opacity="0.5" stroke-width="2"/>
+  <!-- Window Dots -->
+  <circle cx="122" cy="92" r="6" fill="#FFFBF2" fill-opacity="0.5"/>
+  <circle cx="142" cy="92" r="6" fill="#9ED498"/>
+  <circle cx="162" cy="92" r="6" fill="#72B66B"/>
+  <rect x="210" y="85" width="240" height="14" rx="7" fill="#071209" stroke="#FFFBF2" stroke-opacity="0.2"/>
+  <line x1="90" y1="116" x2="610" y2="116" stroke="#FFFBF2" stroke-opacity="0.12"/>
+  <!-- Sidebar inside SaaS UI -->
+  <rect x="112" y="136" width="110" height="234" rx="14" fill="#071209" fill-opacity="0.72" stroke="#FFFBF2" stroke-opacity="0.1"/>
+  <rect x="128" y="158" width="78" height="12" rx="6" fill="#FFFBF2"/>
+  <rect x="128" y="186" width="64" height="9" rx="4.5" fill="#9ED498" fill-opacity="0.6"/>
+  <rect x="128" y="208" width="72" height="9" rx="4.5" fill="#9ED498" fill-opacity="0.45"/>
+  <rect x="128" y="230" width="56" height="9" rx="4.5" fill="#9ED498" fill-opacity="0.45"/>
+  <rect x="128" y="324" width="78" height="28" rx="9" fill="#264A24"/>
+  <!-- Main Dashboard Charts -->
+  <rect x="240" y="136" width="166" height="96" rx="14" fill="#071209" fill-opacity="0.72" stroke="#9ED498" stroke-opacity="0.3"/>
+  <rect x="258" y="154" width="76" height="10" rx="5" fill="#9ED498"/>
+  <rect x="258" y="176" width="116" height="18" rx="6" fill="#FFFBF2"/>
+  <rect x="258" y="204" width="90" height="8" rx="4" fill="#72B66B" fill-opacity="0.65"/>
+
+  <rect x="422" y="136" width="166" height="96" rx="14" fill="#071209" fill-opacity="0.72" stroke="#FFFBF2" stroke-opacity="0.2"/>
+  <path d="M442 210 Q475 160 505 182 T570 154" stroke="#FFFBF2" stroke-width="3.5" stroke-linecap="round" fill="none"/>
+  <circle cx="570" cy="154" r="5" fill="#9ED498"/>
+
+  <!-- Bottom Bar Chart Card -->
+  <rect x="240" y="248" width="348" height="122" rx="14" fill="#071209" fill-opacity="0.72" stroke="#FFFBF2" stroke-opacity="0.15"/>
+  <g>
+    <rect x="268" y="306" width="22" height="44" rx="6" fill="#264A24"/>
+    <rect x="306" y="286" width="22" height="64" rx="6" fill="#72B66B"/>
+    <rect x="344" y="298" width="22" height="52" rx="6" fill="#264A24"/>
+    <rect x="382" y="272" width="22" height="78" rx="6" fill="url(#barCream)"/>
+    <rect x="420" y="290" width="22" height="60" rx="6" fill="#72B66B"/>
+    <rect x="458" y="264" width="22" height="86" rx="6" fill="url(#barCream)"/>
+    <rect x="496" y="282" width="22" height="68" rx="6" fill="#9ED498"/>
+    <rect x="534" y="258" width="22" height="92" rx="6" fill="#FFFBF2"/>
+  </g>
+  <!-- Floating Mobile AI App Frame -->
+  <rect x="556" y="160" width="166" height="284" rx="28" fill="#0B1B0C" stroke="#FFFBF2" stroke-opacity="0.7" stroke-width="3"/>
+  <rect x="614" y="174" width="50" height="7" rx="3.5" fill="#FFFBF2" fill-opacity="0.35"/>
+  <rect x="576" y="198" width="126" height="68" rx="14" fill="#264A24"/>
+  <circle cx="602" cy="232" r="14" fill="#FFFBF2"/>
+  <rect x="626" y="222" width="60" height="8" rx="4" fill="#FFFBF2"/>
+  <rect x="626" y="236" width="44" height="6" rx="3" fill="#9ED498"/>
+  <rect x="576" y="282" width="126" height="44" rx="12" fill="#132913" stroke="#9ED498" stroke-opacity="0.4"/>
+  <rect x="590" y="299" width="96" height="9" rx="4.5" fill="#FFFBF2" fill-opacity="0.85"/>
+  <rect x="576" y="338" width="126" height="44" rx="12" fill="#132913" stroke="#9ED498" stroke-opacity="0.4"/>
+  <rect x="590" y="355" width="76" height="9" rx="4.5" fill="#9ED498"/>
+  <rect x="588" y="398" width="102" height="30" rx="15" fill="#FFFBF2"/>
+</svg>

@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" fill="none">
+  <defs>
+    <radialGradient id="bgGrowth" cx="50%" cy="48%" r="58%">
+      <stop offset="0%" stop-color="#264A24"/>
+      <stop offset="55%" stop-color="#112612"/>
+      <stop offset="100%" stop-color="#071209"/>
+    </radialGradient>
+    <linearGradient id="upArrow" x1="0" y1="1" x2="1" y2="0">
+      <stop offset="0%" stop-color="#72B66B"/>
+      <stop offset="100%" stop-color="#FFFBF2"/>
+    </linearGradient>
+    <linearGradient id="cardDark" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#193C24" stop-opacity="0.92"/>
+      <stop offset="100%" stop-color="#071209" stop-opacity="0.96"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="500" rx="24" fill="url(#bgGrowth)"/>
+  <g stroke="#FFFBF2" stroke-opacity="0.05">
+    <path d="M0 100 H800 M0 200 H800 M0 300 H800 M0 400 H800"/>
+    <path d="M160 0 V500 M320 0 V500 M480 0 V500 M640 0 V500"/>
+  </g>
+  <!-- Center Growth Analytics Stage -->
+  <rect x="135" y="70" width="530" height="320" rx="24" fill="url(#cardDark)" stroke="#9ED498" stroke-opacity="0.45" stroke-width="2"/>
+  <!-- Rising Bars -->
+  <rect x="195" y="280" width="44" height="72" rx="10" fill="#264A24" stroke="#9ED498" stroke-opacity="0.4"/>
+  <rect x="265" y="242" width="44" height="110" rx="10" fill="#356632"/>
+  <rect x="335" y="206" width="44" height="146" rx="10" fill="#72B66B"/>
+  <rect x="405" y="164" width="44" height="188" rx="10" fill="#9ED498"/>
+  <rect x="475" y="118" width="44" height="234" rx="10" fill="#FFFBF2"/>
+  <!-- Rising Trend Arrow -->
+  <path d="M190 250 L295 202 L380 175 L525 98" stroke="url(#upArrow)" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M500 94 L534 94 L526 126" stroke="#FFFBF2" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Floating Left Personal Brand Card -->
+  <rect x="54" y="136" width="196" height="122" rx="18" fill="#0A190C" stroke="#FFFBF2" stroke-opacity="0.45" stroke-width="1.5"/>
+  <circle cx="96" cy="178" r="22" fill="#264A24" stroke="#FFFBF2" stroke-width="2"/>
+  <circle cx="96" cy="172" r="7" fill="#FFFBF2"/>
+  <path d="M84 190 C84 182 108 182 108 190" fill="#FFFBF2"/>
+  <rect x="130" y="166" width="96" height="10" rx="5" fill="#FFFBF2"/>
+  <rect x="130" y="184" width="72" height="7" rx="3.5" fill="#9ED498"/>
+  <rect x="74" y="218" width="156" height="22" rx="11" fill="#264A24"/>
+  <rect x="96" y="225" width="112" height="8" rx="4" fill="#FFFBF2" fill-opacity="0.9"/>
+  <!-- Floating Right Client Deal Card -->
+  <rect x="548" y="170" width="204" height="136" rx="18" fill="#0A190C" stroke="#9ED498" stroke-opacity="0.55" stroke-width="1.5"/>
+  <circle cx="584" cy="208" r="14" fill="#FFFBF2"/>
+  <path d="M578 208 L582 212 L590 203" stroke="#193C24" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="610" y="200" width="118" height="10" rx="5" fill="#FFFBF2"/>
+  <rect x="610" y="216" width="84" height="7" rx="3.5" fill="#9ED498"/>
+  <rect x="570" y="246" width="160" height="40" rx="12" fill="#264A24"/>
+  <rect x="590" y="261" width="120" height="10" rx="5" fill="#FFFBF2"/>
+  <!-- Bottom Pill Bar -->
+  <rect x="185" y="408" width="430" height="52" rx="26" fill="#132913" stroke="#FFFBF2" stroke-opacity="0.3" stroke-width="1.5"/>
+  <circle cx="220" cy="434" r="11" fill="#FFFBF2"/>
+  <rect x="244" y="428" width="170" height="12" rx="6" fill="#FFFBF2"/>
+  <rect x="460" y="420" width="132" height="28" rx="14" fill="#72B66B"/>
+</svg>

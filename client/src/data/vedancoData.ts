@@ -14,7 +14,15 @@ export interface ShowcaseCard {
   modulesCovered: string[];
   description: string;
   outcomes: string[];
-  visualType: 'web-app-saas' | 'call-automation' | 'marketing-brand' | 'agency-sales';
+  imageUrl: string;
+  imageAlt: string;
+}
+
+export interface TimelineStep {
+  step: string;
+  title: string;
+  description: string;
+  highlighted?: boolean;
 }
 
 export interface FaqItem {
@@ -58,30 +66,37 @@ export const HERO_META_ITEMS = [
   { label: 'Continued Support', value: '1 Year Mentorship' },
 ];
 
-export const FOUR_STEP_FRAMEWORK = [
+export const FIVE_STEP_FRAMEWORK: TimelineStep[] = [
   {
-    step: 'Step 01',
-    title: 'Selecting & Building High-Demand AI Services Clients Pay For',
+    step: 'Step 1',
+    title: 'Selecting High-Demand AI Services Businesses Pay For',
     description:
-      'Start with high-demand technical deliverables businesses need right now — AI Web Development, AI App Development & AI SaaS Development.',
+      'Identify profitable business problems where companies urgently need AI solutions — instead of wasting months on disconnected tutorials.',
   },
   {
-    step: 'Step 02',
-    title: 'Building AI Call Agents & Business Automation Systems',
+    step: 'Step 2',
+    title: 'Building AI Web, App & SaaS Products (Modules 01–03)',
     description:
-      'Deliver practical AI Call Agents and connected AI Automation workflows that help companies handle leads, customer support, and daily operations.',
+      'Ship responsive AI-powered websites, interactive AI web apps, and multi-feature AI SaaS products step-by-step in Live Online sessions.',
   },
   {
-    step: 'Step 03',
-    title: 'Positioning Yourself With AI Marketing & Personal Branding',
+    step: 'Step 3',
+    title: 'Engineering AI Call Agents & Automation (Modules 04–05)',
     description:
-      'Stand out as a skilled AI builder instead of just another tutorial watcher — showcase your 10+ Practical Projects to attract serious clients.',
+      'Build automated AI voice call agents and connected workflow automations that handle customer enquiries, bookings, and repetitive tasks.',
   },
   {
-    step: 'Step 04',
-    title: 'Monetizing Through Freelancing, AI Agency & Client Acquisition',
+    step: 'Step 4',
+    title: 'Positioning With AI Marketing & Personal Branding (Modules 06–07)',
     description:
-      'Package your AI services, pitch Indian and international businesses, and build independent freelance or agency income opportunities with 1 Year Mentorship.',
+      'Combine AI-assisted marketing campaigns with authentic personal branding so businesses see you as a trusted AI builder.',
+  },
+  {
+    step: 'Step 5',
+    title: 'Freelancing, AI Agency & Client Acquisition + 1 Year Mentorship',
+    description:
+      'Package your 10+ Practical Projects into client offers, master Sales & Client Acquisition (Modules 08–10), and grow with 1 full Year of Mentorship support.',
+    highlighted: true,
   },
 ];
 
@@ -119,64 +134,58 @@ export const LEARNING_OUTCOMES = [
 
 export const CAPABILITY_SHOWCASES: ShowcaseCard[] = [
   {
-    id: 'engineering',
-    badge: 'Modules 01 – 03 · Engineering & Product',
-    title: 'AI Web, App & SaaS Development',
-    subtitle: 'Ship full-featured digital products powered by modern AI workflows.',
-    modulesCovered: ['AI Web Development', 'AI App Development', 'AI SaaS Development'],
-    description:
-      'Learn how modern AI-native interfaces, prompt pipelines, API integrations, and multi-user SaaS workflows come together in real-world builds.',
-    outcomes: [
-      'AI-powered landing pages & responsive web interfaces',
-      'Interactive AI tools & custom web applications',
-      'End-to-end AI SaaS workflow architecture',
-    ],
-    visualType: 'web-app-saas',
-  },
-  {
-    id: 'automation',
+    id: 'agents',
     badge: 'Modules 04 – 05 · Automation & Agents',
-    title: 'AI Call Agents & AI Automation',
-    subtitle: 'Build intelligent voice systems and automated multi-step operations.',
+    title: 'AI Call Agents & Business Automation',
+    subtitle: 'Automated voice agents & connected AI workflows.',
     modulesCovered: ['AI Call Agents', 'AI Automation'],
     description:
-      'Move beyond basic prompting to construct automated AI voice call agents and connected business pipelines that operate reliably across tools.',
+      'Create AI-powered voice calling agents and automated workflows for customer support, lead qualification, appointment booking, and daily business operations.',
     outcomes: [
       'Conversational AI Call Agent scripting & flow design',
-      'Automated lead routing, CRM updates & notifications',
-      'Workflow orchestration for everyday business tasks',
+      'Automated lead capture, CRM routing & notifications',
+      'End-to-end AI workflow orchestration for clients',
     ],
-    visualType: 'call-automation',
+    imageUrl: '/images/showcase-agents.svg',
+    imageAlt: 'AI Call Agents and Business Automation 3D Illustration',
   },
   {
-    id: 'marketing',
-    badge: 'Modules 06 – 07 · Growth & Positioning',
-    title: 'AI Marketing & Personal Branding',
-    subtitle: 'Turn technical capability into visible authority and market demand.',
-    modulesCovered: ['AI Marketing', 'Personal Branding'],
+    id: 'engineering',
+    badge: 'Modules 01 – 03 · Engineering & Product',
+    title: 'AI-Powered Websites, Apps & SaaS',
+    subtitle: 'Ship modern digital products businesses pay for.',
+    modulesCovered: ['AI Web Development', 'AI App Development', 'AI SaaS Development'],
     description:
-      'Use AI systematically for campaign ideation, content creation, audience messaging, and building a distinctive personal brand around your work.',
+      'Design and build high-converting AI websites, custom AI utility applications, and scalable AI SaaS products with hands-on practical builds.',
     outcomes: [
-      'AI-assisted campaign planning & creative production',
-      'Authority-building personal brand positioning',
-      'Portfolio storytelling centered on real projects',
+      'Responsive AI-powered websites & landing pages',
+      'Custom AI web applications & API integrations',
+      'Multi-feature AI SaaS product architecture',
     ],
-    visualType: 'marketing-brand',
+    imageUrl: '/images/showcase-webapps.svg',
+    imageAlt: 'AI Web, App, and SaaS Development 3D Illustration',
   },
   {
-    id: 'venture',
-    badge: 'Modules 08 – 10 · Venture & Revenue Skills',
-    title: 'Freelancing, AI Agency & Client Acquisition',
-    subtitle: 'Package your practical skills into structured client services.',
-    modulesCovered: ['Freelancing', 'AI Agency Building', 'Sales & Client Acquisition'],
-    description:
-      'Learn how to scope AI deliverables, structure freelance engagements or an AI agency, conduct discovery conversations, and win clients ethically.',
-    outcomes: [
-      'Service packaging & clear deliverable scoping',
-      'AI agency workflow & client onboarding foundations',
-      'Structured outreach, pitching & sales conversations',
+    id: 'growth',
+    badge: 'Modules 06 – 10 · Growth, Freelancing & Agency',
+    title: 'AI Marketing, Branding & Agency Growth',
+    subtitle: 'Turn practical AI builds into freelance & agency clients.',
+    modulesCovered: [
+      'AI Marketing',
+      'Personal Branding',
+      'Freelancing',
+      'AI Agency Building',
+      'Sales & Client Acquisition',
     ],
-    visualType: 'agency-sales',
+    description:
+      'Build AI-powered marketing assets, grow your personal brand, package freelance/agency offers, and apply structured sales & client acquisition systems.',
+    outcomes: [
+      'AI Marketing campaigns & Personal Branding systems',
+      'Freelancing service offers & AI Agency Building setup',
+      'Sales & Client Acquisition playbooks + 1 Year Mentorship',
+    ],
+    imageUrl: '/images/showcase-growth.svg',
+    imageAlt: 'AI Marketing, Branding, and Agency Growth 3D Illustration',
   },
 ];
 

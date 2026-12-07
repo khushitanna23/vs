@@ -1,8 +1,13 @@
 import { Navbar } from './components/Navbar';
 import { HeroSection } from './components/HeroSection';
-import { FrameworkAndOutcomes } from './components/FrameworkAndOutcomes';
+import { TimelineSection, LearningOutcomesSection } from './components/FrameworkAndOutcomes';
 import { ProjectsShowcase } from './components/ProjectsShowcase';
-import { ComparisonAndJourney } from './components/ComparisonAndJourney';
+import {
+  ComparisonSection,
+  BeforeAfterSection,
+  SecretsSection,
+  ShouldJoinAndValuesSection,
+} from './components/ComparisonAndJourney';
 import { CurriculumAndMentorship } from './components/CurriculumAndMentorship';
 import { FaqAndAdmissions } from './components/FaqAndAdmissions';
 import { FooterAndStickyBar } from './components/FooterAndStickyBar';
@@ -13,9 +18,13 @@ export function App() {
       <Navbar />
       <main>
         <HeroSection />
-        <FrameworkAndOutcomes />
+        <TimelineSection />
         <ProjectsShowcase />
-        <ComparisonAndJourney />
+        <ComparisonSection />
+        <LearningOutcomesSection />
+        <BeforeAfterSection />
+        <SecretsSection />
+        <ShouldJoinAndValuesSection />
         <CurriculumAndMentorship />
         <FaqAndAdmissions />
       </main>
