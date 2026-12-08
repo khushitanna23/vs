@@ -12,10 +12,19 @@ const __dirname = path.dirname(__filename);
 export function createApp() {
   const app = express();
 
-  const allowedOrigin = process.env.CLIENT_ORIGIN || '*';
+  const defaultOrigins = [
+    'https://www.vedancoschool.com',
+    'https://vedancoschool.com',
+    'https://vs-q6u5.vercel.app',
+    'http://localhost:5173',
+  ];
+  const allowedOrigins = process.env.CLIENT_ORIGIN
+    ? process.env.CLIENT_ORIGIN.split(',').map((s) => s.trim())
+    : defaultOrigins;
+
   app.use(
     cors({
-      origin: allowedOrigin === '*' ? true : allowedOrigin.split(',').map((s) => s.trim()),
+      origin: allowedOrigins.includes('*') ? true : allowedOrigins,
     })
   );
   app.use(express.json({ limit: '1mb' }));

@@ -1,6 +1,7 @@
 import { Router } from 'express';
 import { connectDatabase, isDatabaseConnected } from '../config/db.js';
 import { Enquiry } from '../models/Enquiry.js';
+import { sendAdmissionEmail } from '../utils/sendAdmissionEmail.js';
 
 const router = Router();
 
@@ -103,13 +104,16 @@ router.post('/enquiries', async (req, res) => {
       savedToDatabase = true;
     }
 
+    const emailResult = await sendAdmissionEmail(payload);
+
     return res.status(201).json({
       success: true,
       applicationId,
       savedToDatabase,
+      emailSent: emailResult.sent,
       enquiry: payload,
       message: savedToDatabase
-        ? 'Admission enquiry saved to MongoDB with a unique Application ID.'
+        ? 'Admission enquiry saved with a unique Application ID.'
         : 'Application ID generated. Configure MONGODB_URI to persist enquiries in MongoDB.',
     });
   } catch (err) {

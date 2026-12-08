@@ -51,6 +51,7 @@ export function FaqAndAdmissions() {
   const [errors, setErrors] = useState<FormErrors>({});
   const [submittedAppId, setSubmittedAppId] = useState<string | null>(null);
   const [savedToDb, setSavedToDb] = useState<boolean>(false);
+  const [emailSent, setEmailSent] = useState<boolean>(false);
   const [submitting, setSubmitting] = useState<boolean>(false);
   const [copiedId, setCopiedId] = useState(false);
 
@@ -112,6 +113,7 @@ export function FaqAndAdmissions() {
 
     let finalAppId = generateApplicationId();
     let persisted = false;
+    let emailed = false;
 
     try {
       const response = await fetch('/api/enquiries', {
@@ -133,6 +135,7 @@ export function FaqAndAdmissions() {
           finalAppId = data.applicationId;
         }
         persisted = Boolean(data?.savedToDatabase);
+        emailed = Boolean(data?.emailSent);
       }
     } catch {
       // Fallback gracefully if API is unreachable
@@ -141,6 +144,7 @@ export function FaqAndAdmissions() {
     }
 
     setSavedToDb(persisted);
+    setEmailSent(emailed);
     setSubmittedAppId(finalAppId);
 
     const waUrl = buildWhatsAppEnquiryUrl(buildRegistrationWhatsAppMessage(finalAppId));
@@ -359,7 +363,10 @@ export function FaqAndAdmissions() {
                       <p className="mt-2 text-sm text-[#FEFAEE]/80">
                         Your admission enquiry for {VEDANCO_BRAND.course.title} has been prepared
                         with a unique Application ID
-                        {savedToDb ? ' and saved to our admissions database.' : '.'}
+                        {savedToDb ? ', saved to our admissions database' : ''}
+                        {emailSent
+                          ? `, and emailed to ${VEDANCO_BRAND.admissionsEmail}.`
+                          : `. You can send it to WhatsApp or ${VEDANCO_BRAND.admissionsEmail} below.`}
                       </p>
                     </div>
 
