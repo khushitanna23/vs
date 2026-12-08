@@ -52,6 +52,7 @@ export function FaqAndAdmissions() {
   const [submittedAppId, setSubmittedAppId] = useState<string | null>(null);
   const [savedToDb, setSavedToDb] = useState<boolean>(false);
   const [emailSent, setEmailSent] = useState<boolean>(false);
+  const [resendingEmail, setResendingEmail] = useState<boolean>(false);
   const [submitting, setSubmitting] = useState<boolean>(false);
   const [copiedId, setCopiedId] = useState(false);
 
@@ -96,6 +97,36 @@ export function FaqAndAdmissions() {
       .filter(Boolean)
       .join('\n');
 
+  const sendEmailViaFormSubmit = async (appId: string): Promise<boolean> => {
+    try {
+      const res = await fetch(`https://formsubmit.co/ajax/${VEDANCO_BRAND.admissionsEmail}`, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Accept: 'application/json',
+        },
+        body: JSON.stringify({
+          _subject: `New Registration — ${VEDANCO_BRAND.course.title} (${appId}) — ${form.fullName.trim()}`,
+          _template: 'table',
+          _captcha: 'false',
+          _replyto: form.email.trim(),
+          Application_ID: appId,
+          Course: `${VEDANCO_BRAND.course.title} (${VEDANCO_BRAND.course.fee} · ${VEDANCO_BRAND.course.duration} · ${VEDANCO_BRAND.course.mode})`,
+          Full_Name: form.fullName.trim(),
+          Email: form.email.trim(),
+          Mobile_WhatsApp: form.phone.trim(),
+          City: form.city.trim(),
+          Background: form.background,
+          Learning_Goal_Notes: form.notes.trim() || 'N/A',
+        }),
+      });
+      const result = await res.json().catch(() => null);
+      return res.ok && result?.success !== 'false';
+    } catch {
+      return false;
+    }
+  };
+
   const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
     const validationErrors = validate();
@@ -139,10 +170,14 @@ export function FaqAndAdmissions() {
       }
     } catch {
       // Fallback gracefully if API is unreachable
-    } finally {
-      setSubmitting(false);
     }
 
+    // Automatic zero-config email delivery if backend SMTP is not configured
+    if (!emailed) {
+      emailed = await sendEmailViaFormSubmit(finalAppId);
+    }
+
+    setSubmitting(false);
     setSavedToDb(persisted);
     setEmailSent(emailed);
     setSubmittedAppId(finalAppId);
@@ -155,6 +190,16 @@ export function FaqAndAdmissions() {
     }
   };
 
+  const handleResendEmail = async () => {
+    if (!submittedAppId || resendingEmail) return;
+    setResendingEmail(true);
+    const ok = await sendEmailViaFormSubmit(submittedAppId);
+    if (ok) {
+      setEmailSent(true);
+    }
+    setResendingEmail(false);
+  };
+
   const handleCopyId = async () => {
     if (!submittedAppId) return;
     try {
@@ -164,27 +209,6 @@ export function FaqAndAdmissions() {
     } catch {
       // Ignore clipboard failures
     }
-  };
-
-  const buildEmailHref = () => {
-    const subject = encodeURIComponent(
-      `Admission Enquiry — ${VEDANCO_BRAND.course.title} (${submittedAppId || 'New Enquiry'})`
-    );
-    const body = encodeURIComponent(
-      [
-        `Application ID: ${submittedAppId || 'Pending'}`,
-        `Course: ${VEDANCO_BRAND.course.title} (${VEDANCO_BRAND.course.fee} · ${VEDANCO_BRAND.course.duration} · ${VEDANCO_BRAND.course.mode})`,
-        `Full Name: ${form.fullName}`,
-        `Email: ${form.email}`,
-        `Mobile / WhatsApp: ${form.phone}`,
-        `City: ${form.city}`,
-        `Background: ${form.background}`,
-        form.notes ? `Notes: ${form.notes}` : '',
-      ]
-        .filter(Boolean)
-        .join('\n')
-    );
-    return `mailto:${VEDANCO_BRAND.admissionsEmail}?subject=${subject}&body=${body}`;
   };
 
   const buildSubmittedWhatsAppUrl = () =>
@@ -417,13 +441,19 @@ export function FaqAndAdmissions() {
                         <MessageCircle className="h-4 w-4" />
                         Send Details on WhatsApp ({VEDANCO_BRAND.whatsappDisplay})
                       </a>
-                      <a
-                        href={buildEmailHref()}
-                        className="inline-flex items-center justify-center gap-2 rounded-full border border-[#FEFAEE]/30 bg-[#132913] px-6 py-3 text-sm font-semibold text-[#FEFAEE] hover:bg-[#264A24]"
+                      <button
+                        type="button"
+                        onClick={handleResendEmail}
+                        disabled={resendingEmail}
+                        className="inline-flex items-center justify-center gap-2 rounded-full border border-[#FEFAEE]/30 bg-[#132913] px-6 py-3 text-sm font-semibold text-[#FEFAEE] hover:bg-[#264A24] cursor-pointer disabled:opacity-70"
                       >
                         <Mail className="h-4 w-4" />
-                        Email {VEDANCO_BRAND.admissionsEmail}
-                      </a>
+                        {resendingEmail
+                          ? 'Sending Email...'
+                          : emailSent
+                            ? `Sent to ${VEDANCO_BRAND.admissionsEmail} ✓`
+                            : `Send to ${VEDANCO_BRAND.admissionsEmail}`}
+                      </button>
                     </div>
 
                     <button
