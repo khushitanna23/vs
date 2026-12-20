@@ -424,9 +424,45 @@ export const FAQS: FaqItem[] = [
   },
 ];
 
+export interface RegistrationDetails {
+  applicationId: string;
+  fullName: string;
+  email: string;
+  phone: string;
+  city: string;
+  background: string;
+  notes: string;
+  savedToDb: boolean;
+  emailSent: boolean;
+}
+
+export function buildRegistrationWhatsAppMessage(details: {
+  applicationId: string;
+  fullName: string;
+  email: string;
+  phone: string;
+  city: string;
+  background: string;
+  notes?: string;
+}): string {
+  return [
+    `*New Registration — ${VEDANCO_BRAND.name}*`,
+    `Application ID: ${details.applicationId}`,
+    `Course: ${VEDANCO_BRAND.course.title} (${VEDANCO_BRAND.course.duration} · ${VEDANCO_BRAND.course.mode})`,
+    `Full Name: ${details.fullName.trim()}`,
+    `Email: ${details.email.trim()}`,
+    `Mobile / WhatsApp: ${details.phone.trim()}`,
+    `City: ${details.city.trim()}`,
+    `Background: ${details.background}`,
+    details.notes?.trim() ? `Learning Goal / Notes: ${details.notes.trim()}` : '',
+  ]
+    .filter(Boolean)
+    .join('\n');
+}
+
 export function buildWhatsAppEnquiryUrl(customMessage?: string): string {
   const defaultMsg =
-    'Hello VEDANCO SCHOOL OF STUDIES, I would like to register / enquire about the AI Practical Training program (₹5,999 · 2 Months · Live Online).';
+    'Hello VEDANCO SCHOOL OF STUDIES, I would like to register for free / enquire about the AI Practical Training program (2 Months · Live Online).';
   const text = encodeURIComponent(customMessage || defaultMsg);
   return `https://wa.me/${VEDANCO_BRAND.whatsappNumber}?text=${text}`;
 }

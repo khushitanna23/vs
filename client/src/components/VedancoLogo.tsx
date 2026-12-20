@@ -1,12 +1,27 @@
 interface VedancoLogoProps {
   showTagline?: boolean;
   size?: 'sm' | 'md';
+  href?: string;
+  onClick?: () => void;
 }
 
-export function VedancoLogo({ showTagline = false, size = 'md' }: VedancoLogoProps) {
+export function VedancoLogo({
+  showTagline = false,
+  size = 'md',
+  href = '#top',
+  onClick,
+}: VedancoLogoProps) {
   return (
     <a
-      href="#top"
+      href={href}
+      onClick={
+        onClick
+          ? (e) => {
+              e.preventDefault();
+              onClick();
+            }
+          : undefined
+      }
       aria-label="VEDANCO SCHOOL OF STUDIES — Home"
       className="group inline-flex flex-col items-start rounded-md focus:outline-none focus-visible:ring-2 focus-visible:ring-[#9ed498]"
     >

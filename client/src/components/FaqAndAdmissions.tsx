@@ -9,7 +9,13 @@ import {
   Send,
   ShieldAlert,
 } from 'lucide-react';
-import { FAQS, VEDANCO_BRAND, buildWhatsAppEnquiryUrl } from '../data/vedancoData';
+import {
+  FAQS,
+  VEDANCO_BRAND,
+  buildRegistrationWhatsAppMessage,
+  buildWhatsAppEnquiryUrl,
+  type RegistrationDetails,
+} from '../data/vedancoData';
 import { Reveal } from './Reveal';
 
 interface FormState {
@@ -45,7 +51,15 @@ function generateApplicationId(): string {
   return `VSS-2026-${randomDigits}`;
 }
 
-export function FaqAndAdmissions() {
+interface FaqAndAdmissionsProps {
+  onRegistrationSuccess: (details: RegistrationDetails) => void;
+  onRegistrationUpdated?: (updates: Partial<RegistrationDetails>) => void;
+}
+
+export function FaqAndAdmissions({
+  onRegistrationSuccess,
+  onRegistrationUpdated,
+}: FaqAndAdmissionsProps) {
   const [openFaqId, setOpenFaqId] = useState<string>(FAQS[0].id);
   const [form, setForm] = useState<FormState>(INITIAL_FORM);
   const [errors, setErrors] = useState<FormErrors>({});
@@ -82,22 +96,20 @@ export function FaqAndAdmissions() {
     return nextErrors;
   };
 
-  const buildRegistrationWhatsAppMessage = (appId: string) =>
-    [
-      `*New Registration — ${VEDANCO_BRAND.name}*`,
-      `Application ID: ${appId}`,
-      `Course: ${VEDANCO_BRAND.course.title} (${VEDANCO_BRAND.course.fee} · ${VEDANCO_BRAND.course.duration} · ${VEDANCO_BRAND.course.mode})`,
-      `Full Name: ${form.fullName.trim()}`,
-      `Email: ${form.email.trim()}`,
-      `Mobile / WhatsApp: ${form.phone.trim()}`,
-      `City: ${form.city.trim()}`,
-      `Background: ${form.background}`,
-      form.notes.trim() ? `Learning Goal / Notes: ${form.notes.trim()}` : '',
-    ]
-      .filter(Boolean)
-      .join('\n');
+  const getWhatsAppMessage = (appId: string) =>
+    buildRegistrationWhatsAppMessage({
+      applicationId: appId,
+      fullName: form.fullName,
+      email: form.email,
+      phone: form.phone,
+      city: form.city,
+      background: form.background,
+      notes: form.notes,
+    });
 
   const sendEmailViaFormSubmit = async (appId: string): Promise<boolean> => {
+    const controller = new AbortController();
+    const timeoutId = setTimeout(() => controller.abort(), 8000);
     try {
       const res = await fetch(`https://formsubmit.co/ajax/${VEDANCO_BRAND.admissionsEmail}`, {
         method: 'POST',
@@ -105,13 +117,14 @@ export function FaqAndAdmissions() {
           'Content-Type': 'application/json',
           Accept: 'application/json',
         },
+        signal: controller.signal,
         body: JSON.stringify({
           _subject: `New Registration — ${VEDANCO_BRAND.course.title} (${appId}) — ${form.fullName.trim()}`,
           _template: 'table',
           _captcha: 'false',
           _replyto: form.email.trim(),
           Application_ID: appId,
-          Course: `${VEDANCO_BRAND.course.title} (${VEDANCO_BRAND.course.fee} · ${VEDANCO_BRAND.course.duration} · ${VEDANCO_BRAND.course.mode})`,
+          Course: `${VEDANCO_BRAND.course.title} (${VEDANCO_BRAND.course.duration} · ${VEDANCO_BRAND.course.mode})`,
           Full_Name: form.fullName.trim(),
           Email: form.email.trim(),
           Mobile_WhatsApp: form.phone.trim(),
@@ -124,10 +137,12 @@ export function FaqAndAdmissions() {
       return res.ok && result?.success !== 'false';
     } catch {
       return false;
+    } finally {
+      clearTimeout(timeoutId);
     }
   };
 
-  const handleSubmit = async (e: FormEvent) => {
+  const handleSubmit = (e: FormEvent) => {
     e.preventDefault();
     const validationErrors = validate();
     if (Object.keys(validationErrors).length > 0) {
@@ -135,59 +150,75 @@ export function FaqAndAdmissions() {
       return;
     }
     setErrors({});
-    setSubmitting(true);
 
-    const waWindow = window.open('', '_blank');
-    if (waWindow) {
-      waWindow.opener = null;
-    }
+    const finalAppId = generateApplicationId();
+    const trimmedDetails = {
+      applicationId: finalAppId,
+      fullName: form.fullName.trim(),
+      email: form.email.trim(),
+      phone: form.phone.trim(),
+      city: form.city.trim(),
+      background: form.background,
+      notes: form.notes.trim(),
+    };
 
-    let finalAppId = generateApplicationId();
-    let persisted = false;
-    let emailed = false;
+    // Open WhatsApp IMMEDIATELY on user submit (no waiting for API/email, no price in message)
+    const waUrl = buildWhatsAppEnquiryUrl(buildRegistrationWhatsAppMessage(trimmedDetails));
+    window.open(waUrl, '_blank', 'noopener,noreferrer');
 
-    try {
-      const response = await fetch('/api/enquiries', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          fullName: form.fullName.trim(),
-          email: form.email.trim(),
-          phone: form.phone.trim(),
-          city: form.city.trim(),
-          background: form.background,
-          notes: form.notes.trim(),
-          acknowledged: form.acknowledged,
-        }),
-      });
-      if (response.ok) {
-        const data = await response.json();
-        if (data?.applicationId) {
-          finalAppId = data.applicationId;
-        }
-        persisted = Boolean(data?.savedToDatabase);
-        emailed = Boolean(data?.emailSent);
-      }
-    } catch {
-      // Fallback gracefully if API is unreachable
-    }
-
-    // Automatic zero-config email delivery if backend SMTP is not configured
-    if (!emailed) {
-      emailed = await sendEmailViaFormSubmit(finalAppId);
-    }
-
+    // Immediately show the Thank You page so the button never hangs on "REGISTERING..."
     setSubmitting(false);
-    setSavedToDb(persisted);
-    setEmailSent(emailed);
     setSubmittedAppId(finalAppId);
+    setSavedToDb(false);
+    setEmailSent(false);
+    onRegistrationSuccess({
+      ...trimmedDetails,
+      savedToDb: false,
+      emailSent: false,
+    });
 
-    const waUrl = buildWhatsAppEnquiryUrl(buildRegistrationWhatsAppMessage(finalAppId));
-    if (waWindow) {
-      waWindow.location.href = waUrl;
-    } else {
-      window.open(waUrl, '_blank', 'noopener,noreferrer');
-    }
+    // Save to backend database & send email in the background with timeouts
+    void (async () => {
+      let persisted = false;
+      let emailed = false;
+
+      const controller = new AbortController();
+      const timeoutId = setTimeout(() => controller.abort(), 6000);
+      try {
+        const response = await fetch('/api/enquiries', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          signal: controller.signal,
+          body: JSON.stringify({
+            applicationId: finalAppId,
+            fullName: trimmedDetails.fullName,
+            email: trimmedDetails.email,
+            phone: trimmedDetails.phone,
+            city: trimmedDetails.city,
+            background: trimmedDetails.background,
+            notes: trimmedDetails.notes,
+            acknowledged: form.acknowledged,
+          }),
+        });
+        if (response.ok) {
+          const data = await response.json();
+          persisted = Boolean(data?.savedToDatabase);
+          emailed = Boolean(data?.emailSent);
+        }
+      } catch {
+        // Fallback gracefully if API is unreachable or times out
+      } finally {
+        clearTimeout(timeoutId);
+      }
+
+      if (!emailed) {
+        emailed = await sendEmailViaFormSubmit(finalAppId);
+      }
+
+      setSavedToDb(persisted);
+      setEmailSent(emailed);
+      onRegistrationUpdated?.({ savedToDb: persisted, emailSent: emailed });
+    })();
   };
 
   const handleResendEmail = async () => {
@@ -212,7 +243,7 @@ export function FaqAndAdmissions() {
   };
 
   const buildSubmittedWhatsAppUrl = () =>
-    buildWhatsAppEnquiryUrl(buildRegistrationWhatsAppMessage(submittedAppId || 'Pending'));
+    buildWhatsAppEnquiryUrl(getWhatsAppMessage(submittedAppId || 'Pending'));
 
   return (
     <>
@@ -471,7 +502,7 @@ export function FaqAndAdmissions() {
                   <form onSubmit={handleSubmit} noValidate className="space-y-4">
                     <div>
                       <h3 className="font-serif text-2xl font-bold text-[#FEFAEE]">
-                        Register Now — AI Practical Training
+                        Register for Free — AI Practical Training
                       </h3>
                       <p className="mt-1 text-xs text-[#FEFAEE]/75">
                         Complete the official admission enquiry form below to generate your
@@ -639,7 +670,7 @@ export function FaqAndAdmissions() {
                         className="abc-cta-btn flex w-full items-center justify-center gap-2 rounded-xl px-6 py-4 text-sm font-extrabold uppercase tracking-wide text-[#FEFAEE] sm:text-base cursor-pointer disabled:opacity-70"
                       >
                         <Send className="h-4 w-4" />
-                        {submitting ? 'Registering...' : 'Register Now'}
+                        {submitting ? 'Registering...' : 'Register for Free'}
                       </button>
                     </div>
 

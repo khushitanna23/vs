@@ -76,7 +76,7 @@ export function HeroSection() {
                 href="#admissions"
                 className="abc-cta-btn flex w-full flex-col items-center justify-center gap-1 rounded-xl px-6 py-4 text-center font-extrabold uppercase tracking-wide text-[#FEFAEE] sm:flex-row sm:gap-3 sm:py-5 sm:text-lg"
               >
-                <span>Register Now</span>
+                <span>Register for Free</span>
                 <ArrowRight className="h-5 w-5 shrink-0" />
               </a>
             </div>

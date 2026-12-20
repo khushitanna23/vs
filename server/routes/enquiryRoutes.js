@@ -80,7 +80,10 @@ router.post('/enquiries', async (req, res) => {
       });
     }
 
-    const applicationId = generateApplicationId();
+    const requestedId = String(req.body?.applicationId || '').trim();
+    const applicationId = /^VSS-2026-\d{6}$/.test(requestedId)
+      ? requestedId
+      : generateApplicationId();
     const payload = {
       applicationId,
       fullName: String(fullName).trim(),

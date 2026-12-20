@@ -88,7 +88,7 @@ export function ProjectsShowcase() {
                 href="#admissions"
                 className="abc-cta-btn flex w-full items-center justify-center gap-2 rounded-xl px-6 py-4 text-sm font-extrabold uppercase tracking-wide text-[#FEFAEE] sm:text-base"
               >
-                Register Now
+                Register for Free
                 <ArrowRight className="h-5 w-5" />
               </a>
             </div>

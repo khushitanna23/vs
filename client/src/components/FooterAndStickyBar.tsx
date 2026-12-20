@@ -130,7 +130,7 @@ export function FooterAndStickyBar() {
                   href="#admissions"
                   className="mt-3 inline-flex items-center gap-1.5 text-xs font-semibold text-[#FEFAEE] underline underline-offset-4 hover:text-[#c7e8c2]"
                 >
-                  Register Now
+                  Register for Free
                   <ArrowUpRight className="h-3.5 w-3.5" />
                 </a>
               </div>
@@ -158,7 +158,7 @@ export function FooterAndStickyBar() {
             href="#admissions"
             className="abc-cta-btn flex w-full items-center justify-center gap-2 rounded-xl px-4 py-3.5 text-center text-xs font-extrabold uppercase tracking-wide text-[#FEFAEE] sm:py-4 sm:text-base"
           >
-            <span>Register Now</span>
+            <span>Register for Free</span>
             <ArrowRight className="h-4 w-4 shrink-0 sm:h-5 sm:w-5" />
           </a>
         </div>
