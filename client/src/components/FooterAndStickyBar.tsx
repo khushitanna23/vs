@@ -1,5 +1,13 @@
 import { useEffect, useState } from 'react';
-import { ArrowRight, ArrowUpRight, Globe, Mail, MapPin, MessageCircle } from 'lucide-react';
+import {
+  ArrowRight,
+  ArrowUpRight,
+  Globe,
+  Instagram,
+  Mail,
+  MapPin,
+  MessageCircle,
+} from 'lucide-react';
 import { VEDANCO_BRAND, buildWhatsAppEnquiryUrl } from '../data/vedancoData';
 import { VedancoLogo } from './VedancoLogo';
 
@@ -40,6 +48,29 @@ export function FooterAndStickyBar() {
               <div className="inline-flex items-center gap-2 rounded-full border border-[#FEFAEE]/20 bg-[#264A24] px-4 py-1.5 text-xs font-medium text-[#FEFAEE]">
                 <span className="h-2 w-2 shrink-0 rounded-full bg-[#9ed498]" />
                 Active Course: {VEDANCO_BRAND.course.title} ({VEDANCO_BRAND.course.fee})
+              </div>
+              <div className="pt-1">
+                <a
+                  href={VEDANCO_BRAND.instagram}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="Follow Vedanco School on Instagram"
+                  title="Follow Vedanco School on Instagram"
+                  className="group inline-flex items-center gap-3 rounded-full border border-[#FEFAEE]/20 bg-[#1a3319]/80 p-1.5 pr-4 transition hover:border-[#FEFAEE]/45 hover:bg-[#264A24]"
+                >
+                  <span className="flex h-9 w-9 items-center justify-center rounded-full bg-gradient-to-tr from-[#feda75] via-[#d62976] to-[#4f5bd5] text-white shadow-md transition group-hover:scale-105">
+                    <Instagram className="h-5 w-5" />
+                  </span>
+                  <span className="flex flex-col leading-tight">
+                    <span className="text-[11px] font-medium text-[#FEFAEE]/70">
+                      Follow on Instagram
+                    </span>
+                    <span className="inline-flex items-center gap-1 text-xs font-semibold text-[#FEFAEE] group-hover:text-[#c7e8c2]">
+                      {VEDANCO_BRAND.instagramHandle}
+                      <ArrowUpRight className="h-3.5 w-3.5" />
+                    </span>
+                  </span>
+                </a>
               </div>
             </div>
 
@@ -110,6 +141,21 @@ export function FooterAndStickyBar() {
                     >
                       WhatsApp ({VEDANCO_BRAND.whatsappDisplay})
                       <ArrowUpRight className="h-3.5 w-3.5" />
+                    </a>
+                  </li>
+                  <li>
+                    <a
+                      href={VEDANCO_BRAND.instagram}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label="Vedanco School Official Instagram"
+                      className="inline-flex items-start gap-2.5 hover:text-[#c7e8c2] hover:underline"
+                    >
+                      <Instagram className="mt-0.5 h-4 w-4 shrink-0 text-[#9ed498]" />
+                      <span className="inline-flex items-center gap-1">
+                        Instagram ({VEDANCO_BRAND.instagramHandle})
+                        <ArrowUpRight className="h-3.5 w-3.5" />
+                      </span>
                     </a>
                   </li>
                 </ul>

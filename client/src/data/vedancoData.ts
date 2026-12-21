@@ -38,6 +38,8 @@ export const VEDANCO_BRAND = {
   tagline: 'Every Dream Deserves a Chance.',
   operatorNote: 'All programs, operations, and services are managed and operated by Vedanco.',
   website: 'https://vedancoschool.com',
+  instagram: 'https://www.instagram.com/vedancoschool',
+  instagramHandle: '@vedancoschool',
   admissionsEmail: 'admissions@vedancoschool.com',
   infoEmail: 'info@vedancoschool.com',
   whatsappNumber: '919510774987',
